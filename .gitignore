@@ -1,0 +1,25 @@
+# 認証情報（絶対にコミットしない）
+google-ads.yaml
+config.yaml
+
+# 生成レポート
+output/*.xlsx
+output/*.xls
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

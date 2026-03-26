@@ -1,0 +1,39 @@
+# ===================================================
+# report_maker 設定ファイル
+# このファイルを config.yaml にコピーして使用してください
+# ===================================================
+
+# Google Ads 顧客ID（ハイフンなし）
+customer_id: "1234567890"
+
+# 取得期間の設定
+# preset には以下のキーワードが使用可能:
+#   last_7_days   - 過去7日間
+#   last_30_days  - 過去30日間（デフォルト）
+#   last_month    - 先月
+#   this_month    - 今月
+#   custom        - 下記の start / end を使用
+date_range:
+  preset: "last_30_days"
+  # preset: "custom" の場合のみ以下を有効にしてください
+  # start: "2026-01-01"
+  # end:   "2026-03-26"
+
+# ファイルパス（プロジェクトルートからの相対パス、または絶対パス）
+template_path: "templates/template.xlsx"
+output_dir: "output/"
+
+# Google Ads API のクエリ対象リソース
+# 広告（クリエイティブ）レポートは ad_group_ad を使用
+from_resource: "ad_group_ad"
+
+# Excel ヘッダーと GAQL フィールドのカスタムマッピング
+# 組み込みの field_map.py に存在しない列名を追加する場合に使用
+# 例:
+#   field_map_overrides:
+#     "動画再生数": "metrics.video_views"
+#     "ブランド名": "campaign.name"
+field_map_overrides: {}
+
+# ログレベル: DEBUG | INFO | WARNING | ERROR
+log_level: "INFO"
